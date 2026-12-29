@@ -1,6 +1,9 @@
 name: 'Test'
 
-on: push
+on:
+  push:
+    branches: [master]
+  pull_request:
 
 jobs:
   build-and-test:
@@ -14,7 +17,7 @@ jobs:
           node-version-file: ./.node-version
 
       - name: install
-        run: npm install
+        run: npm ci
 
       - name: build
         run: npm run build
@@ -24,3 +27,9 @@ jobs:
 
       - name: format check
         run: npm run format-check
+
+      - name: package
+        run: npm run package
+
+      - name: test dist
+        run: npm run test:dist
