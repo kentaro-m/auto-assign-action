@@ -15,6 +15,7 @@ npm test               # Run all Jest tests
 npm run format         # Format all TypeScript files with Prettier
 npm run format-check   # Check formatting without modifying files
 npm run package        # Bundle with ncc into dist/index.js for distribution
+npm run test:dist      # Test the bundle; run build and package first
 ```
 
 ### Running Individual Tests
