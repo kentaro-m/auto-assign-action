@@ -76,12 +76,9 @@ The action expects a YAML configuration file (default `.github/auto_assign.yml`)
 
 ### Distribution
 
-The action uses `@vercel/ncc` to bundle everything into `dist/index.js`. After making changes:
-1. Run `npm run build` to compile TypeScript
-2. Run `npm run package` to create the bundled distribution
-3. Commit both `lib/` and `dist/` directories
+The action uses `@vercel/ncc` to bundle everything into `dist/index.js`. Never commit `dist/` in a pull request; only the release workflow updates it. To check the bundle locally, run `npm run build`, `npm run package` and `npm run test:dist`, then `git checkout -- dist`. See `CONTRIBUTING.md` for the release steps.
 
-The action runs on Node 20 (specified in `action.yml`).
+The action runs on Node 24 (specified in `action.yml`).
 
 ### Testing
 
