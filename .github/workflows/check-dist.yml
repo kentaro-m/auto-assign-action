@@ -5,6 +5,9 @@ on:
     paths:
       - 'dist/**'
 
+# Only fails the run, so it needs no token.
+permissions: {}
+
 jobs:
   check-dist:
     runs-on: ubuntu-latest
