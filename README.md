@@ -14,6 +14,9 @@ on:
 
 jobs:
   add-reviews:
+    permissions:
+      contents: read # read the configuration file
+      pull-requests: write # add reviewers and assignees
     runs-on: ubuntu-latest
     steps:
       - uses: kentaro-m/auto-assign-action@v2.0.4
@@ -21,9 +24,17 @@ jobs:
           configuration-path: '.github/some_name_for_configs.yml' # Only needed if you use something other than .github/auto_assign.yml
 ```
 
+Reviewers, assignees and the other options belong in the configuration file, not under `with:` in the workflow.
+
+### Permissions and pull requests from forks
+
+The action needs the two permissions shown above. A `Resource not accessible by integration` message usually means the token lacks them. A failure to add reviewers or assignees is reported as a warning, so the run can succeed without assigning anyone.
+
+With the `pull_request` event, the token for a pull request from a fork is read-only by default, and `permissions` in the workflow cannot change that. GitHub also does not start workflows for pull requests created with the `GITHUB_TOKEN`.
+
 Change event that triggers a workflow to the `pull_request_target` if you want to enable the auto-assign action when opening pull requests from fork repositories or bots like Dependabot.
 
-Using dangerous misuse of the `pull_request_target` event can be a security risk, so make sure you understand pros and cons before using it. 
+Misuse of the `pull_request_target` event is a security risk, because the job has a token that can write to your repository even for pull requests from forks. Do not check out or run code from the pull request in that job. With this event, the configuration file is read from the base branch, so a change to it takes effect after it is merged.
 
 See below for details:
 
@@ -60,7 +71,8 @@ reviewers:
   - reviewerC
 
 # A number of reviewers added to the pull request
-# Set 0 to add all the reviewers (default: 0)
+# Set 0 to add all the reviewers
+# If omitted, only one reviewer is added
 numberOfReviewers: 0
 # A list of assignees, overrides reviewers if set
 # assignees:
@@ -90,7 +102,8 @@ addReviewers: true
 addAssignees: false
 
 # A number of reviewers added to the pull request
-# Set 0 to add all the reviewers (default: 0)
+# Set 0 to add all the reviewers
+# If omitted, only one reviewer is added
 numberOfReviewers: 1
 
 # A number of assignees to add to the pull request
